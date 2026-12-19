@@ -57,8 +57,8 @@ nav.scrolled{box-shadow:0 2px 24px rgba(26,86,219,0.10)}
 .nav-links a{font-family:'Rajdhani',sans-serif;font-weight:600;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);text-decoration:none;padding:6px 14px;border-radius:6px;transition:all 0.2s;cursor:pointer}
 .nav-links a:hover{color:var(--blue);background:rgba(26,86,219,0.07)}
 .nav-links a.active{color:var(--blue);background:rgba(26,86,219,0.10)}
-.nav-links .reg{background:var(--gold);color:var(--deep);font-weight:700;padding:8px 20px;border-radius:6px;border:none;letter-spacing:1px}
-.nav-links .reg:hover{background:var(--gold2);transform:translateY(-1px);box-shadow:0 4px 18px rgba(245,184,0,0.45)}
+/* CHANGE 4a: Coming Soon nav button — muted/disabled style */
+.nav-links .reg{background:rgba(100,116,139,0.15);color:var(--muted);font-weight:700;padding:8px 20px;border-radius:6px;border:1.5px solid rgba(100,116,139,0.25);letter-spacing:1px;cursor:not-allowed;pointer-events:none}
 
 /* HAMBURGER TOGGLE FOR MOBILE */
 .nav-toggle{display:none;background:none;border:none;cursor:pointer;flex-direction:column;gap:5px;padding:8px;z-index:210}
@@ -75,8 +75,9 @@ nav.scrolled{box-shadow:0 2px 24px rgba(26,86,219,0.10)}
 .hero-logo-container{margin-bottom:20px;display:flex;justify-content:center;animation:fadeUp 0.7s ease forwards 0.1s;opacity:0}
 .hero-logo-img{width:110px;height:110px;border-radius:50%;object-fit:cover;border:3.5px solid var(--gold);box-shadow:0 12px 36px rgba(26,86,219,0.2),0 0 20px rgba(245,184,0,0.3);transition:transform 0.4s ease,box-shadow 0.4s ease}
 .hero-logo-img:hover{transform:scale(1.08) rotate(5deg);box-shadow:0 18px 48px rgba(245,184,0,0.45)}
-.hero-badge{display:inline-flex;align-items:center;gap:9px;background:rgba(245,184,0,0.13);border:1.5px solid rgba(245,184,0,0.45);border-radius:100px;padding:7px 18px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--gold2);margin-bottom:36px;animation:fadeUp 0.7s ease forwards 0.2s;opacity:0}
-.badge-dot{width:7px;height:7px;border-radius:50%;background:var(--gold);animation:bdot 2s ease infinite}
+/* CHANGE 1: Badge — red */
+.hero-badge{display:inline-flex;align-items:center;gap:9px;background:rgba(220,38,38,0.10);border:1.5px solid rgba(220,38,38,0.45);border-radius:100px;padding:7px 18px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#dc2626;margin-bottom:36px;animation:fadeUp 0.7s ease forwards 0.2s;opacity:0}
+.badge-dot{width:7px;height:7px;border-radius:50%;background:#dc2626;animation:bdot 2s ease infinite}
 @keyframes bdot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.4;transform:scale(1.5)}}
 .hero-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(72px,14vw,155px);line-height:0.86;letter-spacing:3px;margin-bottom:6px;animation:fadeUp 0.8s ease forwards 0.4s;opacity:0}
 .hero-title .l1{display:block;color:var(--deep)}
@@ -86,8 +87,8 @@ nav.scrolled{box-shadow:0 2px 24px rgba(26,86,219,0.10)}
 .hero-sub{font-size:19px;font-weight:500;color:var(--muted);max-width:580px;line-height:1.65;margin:36px auto 52px;animation:fadeUp 0.8s ease forwards 0.6s;opacity:0}
 .hero-sub strong{color:var(--blue);font-weight:700}
 .hero-cta{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;animation:fadeUp 0.8s ease forwards 0.8s;opacity:0}
-.btn-p{display:inline-block;background:var(--gold);color:var(--deep);font-family:'Rajdhani',sans-serif;font-weight:700;font-size:15px;letter-spacing:1.5px;text-transform:uppercase;padding:14px 38px;border-radius:8px;text-decoration:none;cursor:pointer;transition:all 0.22s;border:none}
-.btn-p:hover{background:var(--gold2);transform:translateY(-2px);box-shadow:0 8px 28px rgba(245,184,0,0.4)}
+/* CHANGE 4b: "Apply to Compete" → disabled Coming Soon button */
+.btn-soon{display:inline-block;background:rgba(100,116,139,0.12);color:var(--muted);font-family:'Rajdhani',sans-serif;font-weight:700;font-size:15px;letter-spacing:1.5px;text-transform:uppercase;padding:14px 38px;border-radius:8px;border:1.5px solid rgba(100,116,139,0.25);cursor:not-allowed;pointer-events:none}
 .btn-g{display:inline-block;background:var(--surface);color:var(--blue);font-family:'Rajdhani',sans-serif;font-weight:700;font-size:15px;letter-spacing:1.5px;text-transform:uppercase;padding:13px 38px;border-radius:8px;text-decoration:none;cursor:pointer;border:2px solid var(--border);transition:all 0.22s}
 .btn-g:hover{border-color:var(--blue);background:rgba(26,86,219,0.05);transform:translateY(-2px)}
 .hero-stats{display:flex;gap:44px;justify-content:center;flex-wrap:wrap;margin-top:68px;animation:fadeUp 0.8s ease forwards 1.0s;opacity:0}
@@ -150,7 +151,6 @@ nav.scrolled{box-shadow:0 2px 24px rgba(26,86,219,0.10)}
 .team-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--gold),var(--blue));opacity:0;transition:opacity 0.3s;border-radius:18px 18px 0 0}
 .team-card:hover{transform:translateY(-8px);box-shadow:0 18px 52px rgba(26,86,219,0.15);border-color:rgba(245,184,0,0.38)}
 .team-card:hover::before{opacity:1}
-/* Avatar: fallback div sits behind, img sits on top */
 .t-avatar{width:92px;height:92px;border-radius:50%;margin-bottom:22px;border:3px solid var(--gborder);transition:border-color 0.3s;flex-shrink:0;position:relative;display:block}
 .team-card:hover .t-avatar{border-color:var(--gold)}
 .t-av-bg{width:100%;height:100%;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:30px;color:#fff;position:absolute;inset:0}
@@ -250,43 +250,22 @@ footer{position:relative;z-index:1;border-top:1.5px solid var(--border);padding:
 .f-logo{font-family:'Bebas Neue',sans-serif;font-size:19px;letter-spacing:3px;color:var(--blue)}
 footer p{font-size:13px;color:var(--muted)}
 
-/* MEDIA QUERIES & RESPONSIVE MOBILE NAVIGATION */
+/* MEDIA QUERIES */
 @media(max-width:768px){
   nav{padding:0 20px}
   .nav-toggle{display:flex}
   .nav-links{
-    position:fixed;
-    top:66px;
-    left:0;
-    right:0;
-    background:rgba(245,246,238,0.98);
-    backdrop-filter:blur(24px);
-    border-bottom:1.5px solid var(--border);
-    flex-direction:column;
-    padding:24px 20px;
-    gap:10px;
-    transform:translateY(-150%);
-    opacity:0;
-    pointer-events:none;
+    position:fixed;top:66px;left:0;right:0;
+    background:rgba(245,246,238,0.98);backdrop-filter:blur(24px);
+    border-bottom:1.5px solid var(--border);flex-direction:column;
+    padding:24px 20px;gap:10px;
+    transform:translateY(-150%);opacity:0;pointer-events:none;
     transition:all 0.35s cubic-bezier(0.16,1,0.3,1);
     box-shadow:0 16px 40px rgba(15,32,87,0.15);
   }
-  .nav-links.open{
-    transform:translateY(0);
-    opacity:1;
-    pointer-events:auto;
-  }
-  .nav-links a{
-    width:100%;
-    text-align:center;
-    padding:12px 18px;
-    font-size:15px;
-  }
-  .nav-links .reg{
-    margin-top:6px;
-    display:block;
-    width:100%;
-  }
+  .nav-links.open{transform:translateY(0);opacity:1;pointer-events:auto}
+  .nav-links a{width:100%;text-align:center;padding:12px 18px;font-size:15px}
+  .nav-links .reg{margin-top:6px;display:block;width:100%}
   .hero-sub{font-size:17px;margin:24px auto 36px}
   .hero-stats{gap:20px}
   .stat-div{display:none}
@@ -310,9 +289,7 @@ footer p{font-size:13px;color:var(--muted)}
 <nav id="navbar">
   <div class="nav-logo" onclick="showPage('home')"><img src="images/smc_logo.png" alt="SMC Logo" style="width:28px;height:28px;border-radius:50%;object-fit:cover;"> SMC <span class="logo-badge">SKEWB</span></div>
   <button class="nav-toggle" id="nav-toggle" onclick="toggleMobileNav()" aria-label="Toggle Navigation">
-    <span class="bar"></span>
-    <span class="bar"></span>
-    <span class="bar"></span>
+    <span class="bar"></span><span class="bar"></span><span class="bar"></span>
   </button>
   <div class="nav-links" id="nav-links">
     <a onclick="showPage('home')" id="nav-home" class="active">Home</a>
@@ -320,7 +297,8 @@ footer p{font-size:13px;color:var(--muted)}
     <a onclick="showPage('youtube')" id="nav-youtube">YouTube</a>
     <a onclick="showPage('sponsors')" id="nav-sponsors">Sponsors</a>
     <a onclick="showPage('resources')" id="nav-resources">Resources</a>
-    <a class="reg" href="https://docs.google.com/forms/d/1_TfuJTlCInR5k6jck1kLg_Ycjon4mnoMNF7QmJBb1jE/edit" target="_blank" rel="noopener">Register ↗</a>
+    <!-- CHANGE 4a: disabled Coming Soon -->
+    <span class="reg">Coming Soon</span>
   </div>
 </nav>
 
@@ -330,7 +308,8 @@ footer p{font-size:13px;color:var(--muted)}
     <div class="hero-logo-container">
       <img src="images/smc_logo.png" alt="Skewb Masters Cup Official Logo" class="hero-logo-img">
     </div>
-    <div class="hero-badge"><img src="images/smc_logo.png" alt="SMC Logo" style="width:16px;height:16px;border-radius:50%;object-fit:cover;"> <span class="badge-dot"></span>Now Accepting Applications</div>
+    <!-- CHANGE 1: red badge, updated text -->
+    <div class="hero-badge"><img src="images/smc_logo.png" alt="SMC Logo" style="width:16px;height:16px;border-radius:50%;object-fit:cover;"> <span class="badge-dot"></span>Registration Is Not Yet Open</div>
     <h1 class="hero-title">
       <span class="l1">Skewb</span>
       <span class="l2">Masters</span>
@@ -338,7 +317,8 @@ footer p{font-size:13px;color:var(--muted)}
     </h1>
     <p class="hero-sub">The first-ever major <strong>Head-to-Head</strong> tournament for Skewb — 16 of the world's best competing in live-streamed matches with professional commentary.</p>
     <div class="hero-cta">
-      <a class="btn-p" href="https://docs.google.com/forms/d/1_TfuJTlCInR5k6jck1kLg_Ycjon4mnoMNF7QmJBb1jE/edit" target="_blank" rel="noopener">Apply to Compete</a>
+      <!-- CHANGE 4b: disabled Coming Soon -->
+      <span class="btn-soon">Registration Coming Soon</span>
       <button class="btn-g" onclick="showPage('resources')">Competitor Resources</button>
     </div>
     <div class="hero-stats">
@@ -360,7 +340,8 @@ footer p{font-size:13px;color:var(--muted)}
       <div class="fmt-card reveal d1"><div class="num">16</div><h3>Competitors</h3><p>Top 16 seeded by qualifying Ao12 and official WCA results from around the world.</p></div>
       <div class="fmt-card reveal d2"><div class="num">H2H</div><h3>Head-to-Head</h3><p>Matches over Discord calls, streamed live to YouTube with commentary and judges.</p></div>
       <div class="fmt-card reveal d3"><div class="num">2×</div><h3>Double Elim</h3><p>Double elimination bracket — one loss doesn't end your tournament run.</p></div>
-      <div class="fmt-card reveal d4"><div class="num">3·4·5</div><h3>Match Structure</h3><p>First to 3 sets wins. Semis: best of 4. Finals: best of 5. Each set: 3 wins in a row.</p></div>
+      <!-- CHANGE 2: 3·4·5 → 5·7·10 -->
+      <div class="fmt-card reveal d4"><div class="num">5·7·10</div><h3>Match Structure</h3><p>First to 5 sets wins. Semis: first to 7 sets. Finals: first to 10 sets. Each set: 3 wins in a row.</p></div>
     </div>
   </section>
 
@@ -438,7 +419,6 @@ footer p{font-size:13px;color:var(--muted)}
     <h3>Contributors</h3>
   </div>
   <div class="team-grid">
-
     <div class="team-card reveal d2">
       <div class="t-avatar">
         <div class="t-av-bg" style="background:linear-gradient(135deg,#3b82f6,#f5b800)">JL</div>
@@ -483,18 +463,26 @@ footer p{font-size:13px;color:var(--muted)}
 
     <div class="team-card reveal d5">
       <div class="t-avatar">
-        <div class="t-av-bg" style="background:linear-gradient(135deg,#6366f1,#f5b800)">WK</div>
-        <img class="t-av-img" src="images/will_klauer.jpg" alt="Will Klauer">
+        <div class="t-av-bg" style="background:linear-gradient(135deg,#6366f1,#f5b800)">MO</div>
+        <img class="t-av-img" src="images/vpna928uz784wqqr5nnup4cep572.jpeg" alt="Matthew Ocasio">
       </div>
       <div class="t-role">Contributor</div>
-      <div class="t-name">Will Klauer</div>
-      <p class="t-desc">Experienced cuber and content creator contributing to broadcast commentary, media coverage, and community outreach.</p>
+      <div class="t-name">Matthew Ocasio</div>
+      <p class="t-desc">Post-match interviewer and media content creator, capturing competitor reactions after every match and producing content for the tournament's broadcast and channels.</p>
       <div class="t-links">
-        <a class="t-link" href="https://www.worldcubeassociation.org/persons/2017KLAU01" target="_blank" rel="noopener">🏆 WCA</a>
-        <a class="t-link yt" href="https://www.youtube.com/cubeology" target="_blank" rel="noopener">▶ YouTube</a>
+        <a class="t-link" href="https://www.worldcubeassociation.org/persons/2022OCAS01" target="_blank" rel="noopener">🏆 WCA</a>
+        <a class="t-link yt" href="https://www.youtube.com/@mattdoessolves" target="_blank" rel="noopener">▶ YouTube</a>
       </div>
     </div>
 
+    <div class="team-card reveal d5">
+      <div class="t-avatar">
+        <div class="t-av-bg" style="background:linear-gradient(135deg,#8b5cf6,#f5b800)">IB</div>
+      </div>
+      <div class="t-role">Communications Lead</div>
+      <div class="t-name">Ishaanya Bansal</div>
+      <p class="t-desc">Communications lead and social media manager for the Skewb Masters Cup. Shapes the tournament's public voice across its channels, from announcements, bracket updates and match-day coverage to competitor spotlights, while promoting the event to the wider cubing community and keeping messaging consistent with the rest of the team and our sponsor.</p>
+    </div>
   </div>
   <div class="gold-bar"></div>
   <footer><div class="f-logo" style="display:flex;align-items:center;gap:8px"><img src="images/smc_logo.png" alt="SMC Logo" style="width:24px;height:24px;border-radius:50%;object-fit:cover;"> Skewb Masters Cup</div><p>The first H2H Skewb championship · Online · Global</p></footer>
@@ -521,47 +509,26 @@ footer p{font-size:13px;color:var(--muted)}
       <h3 class="reveal" style="font-family:'Bebas Neue',sans-serif;font-size:30px;letter-spacing:2px;text-align:center;color:var(--deep);margin-bottom:26px">The Team's Channels</h3>
     </div>
     <div class="ch-grid">
-
       <a class="ch-card reveal d1" href="https://www.youtube.com/@Cube2Ishaank" target="_blank" rel="noopener">
-        <div class="ch-av">
-          <div class="ch-av-bg" style="background:linear-gradient(135deg,#1a56db,#f5b800)">IB</div>
-          <img class="ch-av-img" src="images/ishaank_bansal.jpg" alt="Ishaank Bansal">
-        </div>
+        <div class="ch-av"><div class="ch-av-bg" style="background:linear-gradient(135deg,#1a56db,#f5b800)">IB</div><img class="ch-av-img" src="images/ishaank_bansal.jpg" alt="Ishaank Bansal"></div>
         <strong>Ishaank Bansal</strong><span>@Cube2Ishaank</span>
       </a>
-
       <a class="ch-card reveal d2" href="https://www.youtube.com/@jacoblevie" target="_blank" rel="noopener">
-        <div class="ch-av">
-          <div class="ch-av-bg" style="background:linear-gradient(135deg,#3b82f6,#f5b800)">JL</div>
-          <img class="ch-av-img" src="images/jacob_levie.jpg" alt="Jacob Levie">
-        </div>
+        <div class="ch-av"><div class="ch-av-bg" style="background:linear-gradient(135deg,#3b82f6,#f5b800)">JL</div><img class="ch-av-img" src="images/jacob_levie.jpg" alt="Jacob Levie"></div>
         <strong>Jacob Levie</strong><span>@jacoblevie</span>
       </a>
-
       <a class="ch-card reveal d3" href="https://www.youtube.com/@michadenkiewicz8555" target="_blank" rel="noopener">
-        <div class="ch-av">
-          <div class="ch-av-bg" style="background:linear-gradient(135deg,#0ea5e9,#f5b800)">MD</div>
-          <img class="ch-av-img" src="images/michal_denkiewicz.jpg" alt="Michał Denkiewicz">
-        </div>
+        <div class="ch-av"><div class="ch-av-bg" style="background:linear-gradient(135deg,#0ea5e9,#f5b800)">MD</div><img class="ch-av-img" src="images/michal_denkiewicz.jpg" alt="Michał Denkiewicz"></div>
         <strong>Michał Denkiewicz</strong><span>@michadenkiewicz8555</span>
       </a>
-
       <a class="ch-card reveal d4" href="https://www.youtube.com/@domrred" target="_blank" rel="noopener">
-        <div class="ch-av">
-          <div class="ch-av-bg" style="background:linear-gradient(135deg,#06b6d4,#f5b800)">DR</div>
-          <img class="ch-av-img" src="images/dominic_redisi.jpg" alt="Dominic Redisi">
-        </div>
+        <div class="ch-av"><div class="ch-av-bg" style="background:linear-gradient(135deg,#06b6d4,#f5b800)">DR</div><img class="ch-av-img" src="images/dominic_redisi.jpg" alt="Dominic Redisi"></div>
         <strong>Dominic Redisi</strong><span>@domrred</span>
       </a>
-
-      <a class="ch-card reveal d5" href="https://www.youtube.com/cubeology" target="_blank" rel="noopener">
-        <div class="ch-av">
-          <div class="ch-av-bg" style="background:linear-gradient(135deg,#6366f1,#f5b800)">WK</div>
-          <img class="ch-av-img" src="images/will_klauer.jpg" alt="Will Klauer">
-        </div>
-        <strong>Will Klauer</strong><span>cubeology</span>
+      <a class="ch-card reveal d5" href="https://www.youtube.com/@mattdoessolves" target="_blank" rel="noopener">
+        <div class="ch-av"><div class="ch-av-bg" style="background:linear-gradient(135deg,#6366f1,#f5b800)">MO</div><img class="ch-av-img" src="images/vpna928uz784wqqr5nnup4cep572.jpeg" alt="Matthew Ocasio"></div>
+        <strong>Matthew Ocasio</strong><span>@mattdoessolves</span>
       </a>
-
     </div>
   </div>
   <div class="gold-bar"></div>
@@ -584,7 +551,8 @@ footer p{font-size:13px;color:var(--muted)}
     </div>
 
     <div class="tab-panel active" id="tab-rules">
-      <div class="rule-block reveal"><h3>Match Format</h3><p>First to 3 wins in a row takes a set. First to 3 sets wins the match. Semi-finals: first to 4 sets. Finals: first to 5 sets.</p><ul><li>Matches held over Discord calls, streamed live to YouTube</li><li>You must provide your own judge to time inspection (visible to camera)</li><li>Double elimination bracket — 16 contestants seeded by qualifying Ao12 and WCA results</li><li>A coin toss determines who starts the first set; sets alternate after that</li></ul></div>
+      <!-- CHANGE 3: updated set counts to 5 / 7 / 10 -->
+      <div class="rule-block reveal"><h3>Match Format</h3><p>First to 3 wins in a row takes a set. First to 5 sets wins the match. Semi-finals: first to 7 sets. Finals: first to 10 sets.</p><ul><li>Matches held over Discord calls, streamed live to YouTube</li><li>You must provide your own judge to time inspection (visible to camera)</li><li>Double elimination bracket — 16 contestants seeded by qualifying Ao12 and WCA results</li><li>A coin toss determines who starts the first set; sets alternate after that</li></ul></div>
       <div class="rule-block gold reveal d1"><h3>During a Solve</h3><p>After a scramble, players must immediately cover the cube with a lid. A volunteer judge sends the scramble via private message, verifies it, measures inspection, checks correctness, and records the score.</p><ul><li>Inspection is measured from when the lid is removed until hands leave the timer</li><li>You may measure inspection yourself via cable/Bluetooth — start before uncovering</li><li>Inspection time must remain visible to the camera at all times</li><li>A two-handed timer is permitted (not from a phone or computer)</li></ul></div>
       <div class="rule-block reveal d2"><h3>Disputes & Judgement</h3><p>When the referee disagrees with a player, the final decision is consulted with an independent referee familiar with WCA rules who is not participating.</p><ul><li>Discussion with judge/organizer is allowed but doesn't guarantee a reversal</li><li>If a judge error occurs, the routine is repeated for both competitors</li><li>WCA rules apply wherever possible unless otherwise stated here</li></ul></div>
       <div class="rule-block gold reveal d3"><h3>Scheduling & Attendance</h3><ul><li>Match dates are agreed upon via private message</li><li>Each competitor must acknowledge the match may be commented on or streamed</li><li>No-show or departure results in DNS records from the moment of absence</li><li>The other competitor may, but is not obligated to, continue their routine</li></ul></div>
@@ -628,7 +596,6 @@ footer p{font-size:13px;color:var(--muted)}
       <p>TheCubicle is a leading speedcubing retailer and a trusted name across the WCA community. They're promoting the Skewb Masters Cup to their audience and putting up gift card prizes for the top 3 finishers.</p>
       <a class="btn-yt" href="https://www.thecubicle.com" target="_blank" rel="noopener">Visit TheCubicle ↗</a>
     </div>
-
     <div style="margin:48px 0 22px">
       <span class="sec-label" style="display:block;text-align:center">Top 3 Prizes</span>
       <h3 class="reveal" style="font-family:'Bebas Neue',sans-serif;font-size:30px;letter-spacing:2px;text-align:center;color:var(--deep);margin-bottom:26px">TheCubicle Gift Cards</h3>
@@ -648,7 +615,6 @@ footer p{font-size:13px;color:var(--muted)}
 </div>
 
 <script>
-/* MOBILE NAV TOGGLE */
 function toggleMobileNav() {
   const links = document.getElementById('nav-links');
   const btn = document.getElementById('nav-toggle');
@@ -656,25 +622,20 @@ function toggleMobileNav() {
   btn.classList.toggle('open');
 }
 
-/* PAGE ROUTING */
 function showPage(id) {
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   document.getElementById(id).classList.add('active');
   document.querySelectorAll('.nav-links a[id^="nav-"]').forEach(a => a.classList.remove('active'));
   const n = document.getElementById('nav-' + id);
   if (n) n.classList.add('active');
-  
-  /* Close mobile menu if open */
   const links = document.getElementById('nav-links');
   const btn = document.getElementById('nav-toggle');
   if (links) links.classList.remove('open');
   if (btn) btn.classList.remove('open');
-
   window.scrollTo({ top: 0, behavior: 'instant' });
   setTimeout(runReveal, 80);
 }
 
-/* TABS */
 function switchTab(id, btn) {
   document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
   document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
@@ -683,7 +644,6 @@ function switchTab(id, btn) {
   setTimeout(runReveal, 80);
 }
 
-/* SCROLL REVEAL */
 const seen = new WeakSet();
 function runReveal() {
   const active = document.querySelector('.page.active');
@@ -706,7 +666,6 @@ function runReveal() {
 runReveal();
 window.addEventListener('scroll', runReveal, { passive: true });
 
-/* SCROLL PROGRESS BAR */
 const bar = document.getElementById('progress');
 function updateProgress() {
   const docH = document.documentElement.scrollHeight - window.innerHeight;
@@ -714,12 +673,10 @@ function updateProgress() {
 }
 window.addEventListener('scroll', updateProgress, { passive: true });
 
-/* NAVBAR */
 window.addEventListener('scroll', () => {
   document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 20);
 }, { passive: true });
 
-/* AVATAR FALLBACK: initials always visible; image fades in on successful load */
 function initAvatars() {
   document.querySelectorAll('.t-av-img, .ch-av-img').forEach(img => {
     const onLoad = () => img.classList.add('loaded');
