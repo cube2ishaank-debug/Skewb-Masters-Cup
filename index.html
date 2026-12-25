@@ -691,5 +691,197 @@ function initAvatars() {
 }
 initAvatars();
 </script>
+
+<!-- ===== SMC UPGRADE LAYER ===== -->
+<script>
+(() => {
+const $ = (s, r = document) => r.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const el = (tag, cls, html = '') => Object.assign(document.createElement(tag), { className: cls, innerHTML: html });
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+document.head.append(el('style', '', `
+.bg-blobs{display:none}
+#home .hero{display:grid;grid-template-columns:1.1fr 1fr;gap:32px;align-items:center;text-align:left;padding:110px max(24px,calc((100vw - 1180px)/2)) 60px;color:#fff;
+ background:radial-gradient(circle at 75% 45%,#2456c8 0,transparent 48%),linear-gradient(150deg,#081436,#0f2057 60%,#153384)}
+#home .hero-title{font-size:clamp(80px,11vw,160px)}
+#home .hero-title .l1,#home .hero-title .l3{color:#fff}
+#home .hero-title .l2{color:#5b93ff}
+#home .hero-title .l2::after{left:0;transform:none}
+#home .hero-sub{color:#c5d3f5;margin:28px 0 32px}
+#home .hero-sub strong{color:#ffd340}
+#home .hero-badge{background:#dc2626;color:#fff;margin-bottom:28px}
+#home .badge-dot{background:#fff}
+#home .hero-badge img,#home .hero-logo-container,#home .scroll-hint{display:none}
+#home .hero-cta,#home .hero-stats{justify-content:flex-start}
+#home .btn-soon{color:#c5d3f5;border-color:#ffffff40}
+#home .hero-stats{margin-top:44px;gap:30px}
+#home .h-stat .val{color:#ffd340}
+#home .h-stat .lbl{color:#c5d3f5}
+.stage{text-align:center}
+.stage canvas{width:100%;max-width:500px;aspect-ratio:1;touch-action:none;cursor:grab}
+.stage button,.pad button{font:700 16px Rajdhani,sans-serif;padding:12px 26px;border-radius:8px;border:2px solid #f5b800;background:#f5b800;color:#0f2057;cursor:pointer}
+.clock{font:500 30px 'JetBrains Mono',monospace;margin-bottom:12px}
+.ticker{overflow:hidden;white-space:nowrap;background:#f5b800;color:#0f2057;font:400 22px 'Bebas Neue',sans-serif;letter-spacing:2px;padding:9px 0;position:relative;z-index:1}
+.ticker div{display:inline-block;animation:tick 30s linear infinite}
+.ticker span{margin:0 26px}
+@keyframes tick{to{transform:translateX(-50%)}}
+.arena{background:#0f2057;color:#fff;border-radius:18px;padding:28px;text-align:center}
+.rounds{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:24px}
+.pad .rounds button{background:transparent;color:#fff;border-color:#ffffff40}
+.pad .rounds button[aria-pressed=true]{border-color:#f5b800;color:#ffd340}
+.sides{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-bottom:18px}
+.side{padding:20px 8px;background:#1a56db;border-radius:10px}
+.side+.side{background:#17306e}
+.side b{display:block;font:400 76px/1 'Bebas Neue',sans-serif}
+.dots{letter-spacing:8px;color:#ffd340;font-size:24px;margin:6px 0 12px}
+.say{min-height:28px;margin:6px 0 14px;font-weight:600}
+a:focus-visible,button:focus-visible{outline:3px solid #f5b800;outline-offset:2px}
+@media(max-width:900px){#home .hero{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.ticker div{animation:none}}
+`));
+
+/* hero layout */
+const hero = $('#home .hero'), copy = el('div', 'hero-copy');
+copy.append(...hero.children);
+const stage = el('div', 'stage', `<canvas width="1000" height="1000" role="img" aria-label="Interactive 3D Skewb. Drag to rotate."></canvas><div class="clock">0.00</div><button>Scramble</button>`);
+hero.append(copy, stage);
+const items = ['Live on YouTube','Commentary and judges','Official WCA standards','3 wins in a row takes a set','Gift card prizes from TheCubicle'].map(t => `<span>◆ ${t}</span>`).join('');
+hero.after(el('div', 'ticker', `<div>${items}${items}</div>`));
+
+/* 3D skewb: corner turns are 120° rotations of one half */
+const faces = [[[1,0,0],'#c62828'],[[-1,0,0],'#ef7d00'],[[0,1,0],'#ffffff'],[[0,-1,0],'#ffd500'],[[0,0,1],'#159447'],[[0,0,-1],'#1a56db']];
+let stickers = [];
+faces.forEach(([n, color]) => {
+  const i = n.findIndex(v => v), j = (i+1)%3, k = (i+2)%3;
+  const p = (a, b) => { const v = [0,0,0]; v[i] = n[i]; v[j] = a; v[k] = b; return v; };
+  stickers.push({ n, color, pts: [p(1,0), p(0,1), p(-1,0), p(0,-1)] });
+  [[1,1],[-1,1],[-1,-1],[1,-1]].forEach(([a,b]) => stickers.push({ n, color, pts: [p(a,b), p(a,0), p(0,b)] }));
+});
+const dot = (a, b) => a[0]*b[0] + a[1]*b[1] + a[2]*b[2];
+const turn = (v, ax, t) => {
+  const u = ax.map(x => x / Math.sqrt(3)), c = Math.cos(t), s = Math.sin(t), d = dot(u, v)*(1-c);
+  const x = [u[1]*v[2]-u[2]*v[1], u[2]*v[0]-u[0]*v[2], u[0]*v[1]-u[1]*v[0]];
+  return v.map((q, i) => q*c + x[i]*s + u[i]*d);
+};
+const cv = $('canvas', stage), g = cv.getContext('2d'), btn = $('button', stage), clock = $('.clock', stage);
+let yaw = -.7, pitch = .5, move = null, queue = [], history = [], drag = null, start = 0, solving = false, last = 0;
+const view = ([x,y,z]) => {
+  const X = x*Math.cos(yaw) + z*Math.sin(yaw), Z = z*Math.cos(yaw) - x*Math.sin(yaw);
+  return [X, y*Math.cos(pitch) - Z*Math.sin(pitch), y*Math.sin(pitch) + Z*Math.cos(pitch)];
+};
+const poly = (pts, fill) => {
+  g.beginPath();
+  pts.forEach(v => { const [x,y] = view(v); g.lineTo(500 + x*275, 500 - y*275); });
+  g.closePath(); g.fillStyle = fill; g.fill(); g.stroke();
+};
+function frame(now) {
+  requestAnimationFrame(frame);
+  const dt = Math.min(now - last, 50); last = now;
+  if (!cv.offsetParent) return;
+  if (!drag && !calm) yaw += dt * .00025;
+  if (!move && queue.length) move = { ...queue.shift(), p: 0 };
+  let angle = 0;
+  if (move) {
+    move.p = Math.min(1, move.p + dt / (move.dur || 130));
+    angle = move.dir * 2*Math.PI/3 * (1 - Math.cos(Math.PI*move.p)) / 2;
+  }
+  g.clearRect(0, 0, 1000, 1000);
+  g.lineWidth = 12; g.lineJoin = 'round'; g.strokeStyle = '#05070f';
+  const moving = s => move && s.pts.reduce((t, v) => t + dot(v, move.ax), 0) > 0;
+  const half = isMoving => {
+    const spin = v => isMoving ? turn(v, move.ax, angle) : v;
+    stickers.filter(s => !!moving(s) === isMoving).forEach(s => {
+      if (view(spin(s.n))[2] > 0) poly(s.pts.map(spin), s.color);
+    });
+    if (move && view(spin(move.ax.map(x => isMoving ? -x : x)))[2] > 0) {
+      const [a,b,c] = move.ax;
+      poly([[a,-b,0],[a,0,-c],[0,b,-c],[-a,b,0],[-a,0,c],[0,-b,c]].map(spin), '#111a33');
+    }
+  };
+  if (!move) half(false);
+  else { const front = view(turn(move.ax, move.ax, angle))[2] > 0; half(!front); half(front); }
+  if (move && move.p === 1) {
+    stickers.filter(moving).forEach(s => {
+      const snap = v => turn(v, move.ax, angle).map(Math.round);
+      s.pts = s.pts.map(snap); s.n = snap(s.n);
+    });
+    move = null;
+  }
+  if (solving) {
+    clock.textContent = ((now - start)/1000).toFixed(2);
+    if (!move && !queue.length) { solving = false; btn.textContent = 'Scramble'; btn.disabled = false; }
+  }
+}
+requestAnimationFrame(frame);
+btn.onclick = () => {
+  if (move || queue.length) return;
+  if (history.length) {
+    const target = 700 + Math.random() * 3300;            /* 0.70s to 4.00s total */
+    const w = history.map(() => .4 + Math.random() * 1.6); /* uneven pacing per move */
+    const sum = w.reduce((a, b) => a + b, 0);
+    queue = history.reverse().map((m, i) => ({ ax: m.ax, dir: -m.dir, dur: Math.max(60, w[history.length - 1 - i] / sum * target) }));
+    history = []; solving = true; start = performance.now(); btn.disabled = true;
+  } else {
+    const axes = [[1,1,1],[-1,1,-1],[1,-1,-1],[-1,-1,1]];
+    let prev = -1;
+    for (let n = 0; n < 9; n++) {
+      let a; do a = Math.random()*4|0; while (a === prev); prev = a;
+      history.push({ ax: axes[a], dir: Math.random() < .5 ? 1 : -1 });
+    }
+    queue = [...history]; clock.textContent = '0.00'; btn.textContent = 'Watch it solve';
+  }
+};
+cv.onpointerdown = e => { drag = [e.clientX, e.clientY]; cv.setPointerCapture(e.pointerId); };
+cv.onpointerup = cv.onpointercancel = () => drag = null;
+cv.onpointermove = e => {
+  if (!drag) return;
+  yaw += (e.clientX - drag[0]) * .01;
+  pitch = Math.max(-1.2, Math.min(1.2, pitch + (e.clientY - drag[1]) * .01));
+  drag = [e.clientX, e.clientY];
+};
+
+/* playable match format */
+const sec = el('section', 'section', `<h2 class="sec-title">Simulate <span class="hy">SMC</span></h2>
+<p style="margin:-30px 0 24px">Pick a round, then award each solve. Three in a row takes the set.</p>
+<div class="arena pad"><div class="rounds"><button data-to="5">Early rounds</button><button data-to="7">Semi-finals</button><button data-to="10">Grand final</button></div>
+<div class="sides">${['A','B'].map((n,i) => `<div class="side">Player ${n}<b></b><div class="dots"></div><button data-p="${i}">Player ${n} wins solve</button></div>`).join('')}</div>
+<div class="say" aria-live="polite"></div><button data-reset>Reset match</button></div>`);
+$('#home .divider').before(sec);
+let to = 5, sets, streak, note;
+const draw = () => {
+  $$('.side b').forEach((b, i) => b.textContent = sets[i]);
+  $$('.dots').forEach((d, i) => d.textContent = '●'.repeat(streak[i]) + '○'.repeat(3 - streak[i]));
+  $$('[data-to]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.to === to));
+  $('.say').textContent = note;
+};
+const reset = () => { sets = [0,0]; streak = [0,0]; note = `First to ${to} sets`; draw(); };
+sec.onclick = ({ target: t }) => {
+  if (t.dataset.to) { to = +t.dataset.to; return reset(); }
+  if ('reset' in t.dataset) return reset();
+  if (!t.dataset.p || Math.max(...sets) >= to) return;
+  const p = +t.dataset.p, name = 'Player ' + 'AB'[p];
+  streak[p]++; streak[1-p] = 0; note = `${name} has ${streak[p]} in a row`;
+  if (streak[p] === 3) {
+    sets[p]++; streak = [0,0];
+    note = sets[p] === to ? `${name} wins the match` : `${name} takes the set`;
+  }
+  draw();
+};
+reset();
+
+/* shareable page links and keyboard-friendly nav */
+const show = window.showPage, pages = ['home','team','youtube','sponsors','resources'];
+window.showPage = id => {
+  show(id);
+  try { history.replaceState(null, '', '#' + id); } catch (e) { /* sandboxed preview: skip URL update */ }
+};
+const route = () => { const id = location.hash.slice(1); if (pages.includes(id)) show(id); };
+addEventListener('hashchange', route); route();
+$$('.nav-links a, .nav-logo').forEach(a => {
+  a.tabIndex = 0;
+  a.onkeydown = e => { if (e.key === 'Enter') a.click(); };
+});
+})();
+</script>
 </body>
 </html>
